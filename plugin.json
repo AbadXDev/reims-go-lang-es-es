@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "id": "abadx.lang.es-es",
+  "version": "1.0.1",
+  "name": {
+    "zh-CN": "西班牙语语言包",
+    "en-US": "Spanish Language Pack",
+    "es-ES": "Paquete de idioma español"
+  },
+  "description": {
+    "zh-CN": "为 Reims-Go 提供西班牙语界面、Win32 安装引导、系统托盘与命令行本地化",
+    "en-US": "Provides Spanish UI, Win32 install guide, system tray, and CLI localization for Reims-Go",
+    "es-ES": "Añade la interfaz en español a Reims-Go, con guía de instalación Win32, bandeja del sistema y línea de comandos"
+  },
+  "publisher": "AbadXDev",
+  "license": "Apache-2.0",
+  "engines": {
+    "pluginApi": "^1.0.0"
+  },
+  "contributes": {
+    "locales": [
+      {
+        "fallback": "en-US",
+        "files": {
+          "core": "locales/core.json",
+          "macosGlossary": "locales/macos-glossary.json",
+          "native": "locales/native.json",
+          "plugins": "locales/plugins.json",
+          "settings": "locales/settings.json",
+          "vm": "locales/vm.json",
+          "wizard": "locales/wizard.json"
+        },
+        "label": "Español",
+        "locale": "es-ES",
+        "pluginOverrides": {
+          "builtin.bridge.clipboard": {
+            "manifest": {
+              "description": "Sincroniza el texto y las capturas copiadas entre Windows y macOS",
+              "fields": {
+                "setting.direction.title": "Dirección de sincronización",
+                "setting.enabled.title": "Activar sincronización del portapapeles",
+                "setting.max_image_mb.title": "Tamaño máximo de imagen (MB)",
+                "setting.sync_images.title": "Sincronizar imágenes del portapapeles",
+                "settings.title": "Sincronización del portapapeles",
+                "vmCard.clipboard-sync.title": "Sincronización del portapapeles",
+                "vmCard.clipboard-sync.value": "Activo"
+              },
+              "name": "Sincronización del portapapeles"
+            }
+          },
+          "builtin.bridge.guest-tools": {
+            "manifest": {
+              "description": "Canal entre el equipo anfitrión y la máquina virtual que sustenta las carpetas compartidas y mantener despierto el equipo",
+              "fields": {
+                "vmCard.guest-tools-transport.title": "Puente de Guest Tools",
+                "vmCard.guest-tools-transport.value": "Listo"
+              },
+              "name": "Servicio de transporte de Guest Tools"
+            }
+          },
+          "builtin.core": {
+            "manifest": {
+              "description": "Controlador de máquinas virtuales, aspecto predeterminado, preparación de arranque y soluciones de compatibilidad del equipo anfitrión; siempre activo",
+              "fields": {
+                "setting.whpx_fallback.description": "Añade kernel-irqchip=off cuando el equipo anfitrión rechaza la propiedad de virtualización anidada, para evitar un fallo en el primer arranque. Desactívalo solo para diagnosticar problemas",
+                "setting.whpx_fallback.title": "Alternativa de compatibilidad WHPX",
+                "setting.win10_cold_reboot.description": "En Windows 10, vuelve a iniciar la máquina virtual después de que macOS se reinicia. Desactívalo solo para diagnosticar problemas",
+                "setting.win10_cold_reboot.title": "Solución de reinicio en frío de Windows 10",
+                "settings.title": "Soluciones de compatibilidad del anfitrión"
+              },
+              "name": "Núcleo de Reims-Go"
+            }
+          },
+          "builtin.input": {
+            "manifest": {
+              "description": "Escribe directamente en la máquina virtual con el método de entrada de Windows",
+              "name": "Servicio de entrada del anfitrión y puente IME"
+            }
+          },
+          "builtin.install-guide": {
+            "manifest": {
+              "description": "Guía flotante paso a paso de instalación y recuperación de macOS en la ventana de la máquina virtual, con escritura de comandos, traspaso a Recuperación y reanudación tras reinicio",
+              "name": "Guía de instalación en la ventana de la máquina virtual"
+            }
+          }
+        }
+      }
+    ]
+  }
+}
